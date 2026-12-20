@@ -5,6 +5,7 @@ export const TRIAGE_CATEGORIES = [
   'Refund request',
   'Address change',
   'Pickup booking',
+  'Spam / Fake',
   'Other',
 ] as const;
 

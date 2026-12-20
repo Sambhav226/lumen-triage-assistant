@@ -79,7 +79,13 @@ export function RecentHistory({
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-[#0F172A] truncate">
+                    <span
+                      className={`text-sm font-semibold truncate ${
+                        item.result.category === 'Spam / Fake'
+                          ? 'text-rose-700'
+                          : 'text-[#0F172A]'
+                      }`}
+                    >
                       {item.result.category}
                     </span>
                     <span className="text-xs text-slate-500 tabular-nums whitespace-nowrap shrink-0">

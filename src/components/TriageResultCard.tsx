@@ -46,6 +46,7 @@ export function TriageResultCard({
 
   const needsPerson = result.needsPerson === 'Yes';
   const isPossibleTrick = /possible trick/i.test(result.needsPersonReason);
+  const isSpamOrFake = result.category === 'Spam / Fake';
 
   async function handleCopy() {
     setCopyFallbackMessage('');
@@ -106,9 +107,13 @@ export function TriageResultCard({
       <div className="divide-y divide-slate-200">
         {/* Fields 1, 2, 3: Category, Urgency, Customer mood */}
         <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
-          <div className="px-5 py-4 sm:px-6">
+          <div className={`px-5 py-4 sm:px-6 ${isSpamOrFake ? 'bg-amber-50/70' : ''}`}>
             <dt className="text-sm font-medium text-slate-500">Category</dt>
-            <dd className="text-lg font-semibold text-[#0F172A] mt-1">
+            <dd
+              className={`text-lg font-semibold mt-1 ${
+                isSpamOrFake ? 'text-rose-700' : 'text-[#0F172A]'
+              }`}
+            >
               {result.category}
             </dd>
           </div>
@@ -185,7 +190,9 @@ export function TriageResultCard({
               htmlFor="draft-reply"
               className="text-sm font-medium text-slate-500"
             >
-              Draft reply (editable)
+              {isSpamOrFake
+                ? 'Recommended action note (editable)'
+                : 'Draft reply (editable)'}
             </label>
             <button
               type="button"
