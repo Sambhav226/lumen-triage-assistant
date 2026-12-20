@@ -1,0 +1,6 @@
+{
+  "name": "Lumen Triage Assistant",
+  "description": "Email triage and reply drafting workspace for Lumen Logistics customer care agents.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
